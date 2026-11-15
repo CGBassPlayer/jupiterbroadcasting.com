@@ -40,7 +40,7 @@
           <div class="column is-4">
             <center>
               <a href="{{ .Permalink }}">
-                <img src="{{.Params.header_image }}" width="auto" height="121" alt="{{.Title}}">
+                {{ partial "helper/img.html" (dict "src" .Params.header_image "alt" .Title "style" "height: 121px; width: auto" "loading" "eager") }}
               </a><br />
               {{ partial "episode/support.html" . }}
               <br/>

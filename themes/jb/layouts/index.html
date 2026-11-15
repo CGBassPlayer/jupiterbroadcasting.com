@@ -2,7 +2,7 @@
 <section class="hero is-medium is-frontpage">
   <div class="hero-body">
     <div class="container">
-      <img class="logo" src="/images/logo_narrow.png" alt="Jupiter Broadcasting Logo"/>
+      {{ partial "helper/img.html" (dict "src" "/images/logo_narrow.png" "width" 800 "alt" "Jupiter Broadcasting Logo" "class" "logo" "style" "width: auto" "loading" "eager" "fetchpriority" "high") }}
       <p class="subtitle has-text-centered">
         Home to the best shows on Linux, Open Source, Security, Privacy, Community, Development, and News.
       </p>
@@ -25,18 +25,14 @@
             {{ $all_most_recent = $all_most_recent | append ((where .Pages "Type" "episode" ).ByDate.Reverse | first 1)  }}
           {{- end -}}
          {{- end -}}
-        {{- range $all_most_recent.ByDate.Reverse -}}
-         {{ with .Parent }}
+        {{- range $i, $ep := $all_most_recent.ByDate.Reverse -}}
+         {{ with $ep.Parent }}
          {{ if .Params.active}}
                <div class="swiper-slide">
                  <div class="card-image">
                    <figure class="image">
                      <a href="{{ .Permalink }}">
-                       <img
-                       src="{{ .Params.header_image | absURL }}"
-                       alt="{{ .Title }}"
-                       class="show-img"
-                       />
+                       {{ partial "helper/img.html" (dict "src" .Params.header_image "alt" .Title "class" "show-img" "loading" (cond (lt $i 4) "eager" "lazy") "fetchpriority" (cond (eq $i 0) "high" "")) }}
                      </a>
                    </figure>
                  </div>

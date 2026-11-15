@@ -151,3 +151,43 @@ def test_terminal_clients_get_ansi_home(page: Page):
 def test_browsers_get_html_home(page: Page):
     response = page.request.get("/", headers={"User-Agent": "Mozilla/5.0"})
     assert response.headers["content-type"].startswith("text/html")
+
+
+
+def test_home_images_declare_size(page: Page):
+    """
+    The logo, carousel and episode cards declare width/height, so the browser reserves space before they load
+    """
+    imgs = page.locator(".hero img, .show-slider img, .episode-list img")
+    assert imgs.count() > 0
+    for img in imgs.all():
+        assert float(img.get_attribute("width")) > 0 and float(img.get_attribute("height")) > 0, img.get_attribute("src")
+
+
+def test_home_images_serve_webp(page: Page):
+    """
+    Each image is a <picture> with a small webp source in front of the img fallback
+    """
+    sources = page.locator(".hero picture source, .show-slider picture source, .episode-list picture source")
+    assert sources.count() > 0
+    urls = set(sources.evaluate_all("els => els.map(e => e.srcset)"))
+    for url in urls:
+        res = page.request.get(url)
+        assert res.ok
+        assert res.headers["content-type"] == "image/webp"
+        assert len(res.body()) < 100_000, url
+
+
+def test_show_slider_image_loading(page: Page):
+    """
+    The first 4 slides are above the fold, so they load eagerly (the first as the high priority LCP candidate);
+    any beyond that, and the episode cards, are lazy
+    """
+    imgs = page.locator(".show-slider .swiper-slide img").all()
+    expect(imgs[0]).to_have_attribute("loading", "eager")
+    expect(imgs[0]).to_have_attribute("fetchpriority", "high")
+    for img in imgs[4:]:
+        expect(img).to_have_attribute("loading", "lazy")
+    cards = page.locator(".episode-list img")
+    expect(cards.first).to_have_attribute("loading", "lazy")
+    expect(cards.first).to_have_attribute("decoding", "async")

@@ -436,3 +436,11 @@ theme = 'jb'
   [cascade.target]
     path = "{/hosts/**,/guests/**}"
     kind = "term"
+
+# makes the static images available to Hugo's image processing (resources.Get "images/...")
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "static/images"
+  target = "assets/images"

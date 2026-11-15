@@ -2,8 +2,7 @@
   <a href="{{ .Permalink }}">
     <div class="card-image">
       <figure class="image">
-        <img src="{{.Params.header_image }}" width="432" height="242"
-          alt="{{.Title}} | {{.CurrentSection.Title}} {{.Params.episode}}">
+        {{ partial "helper/img.html" (dict "src" .Params.header_image "alt" (printf "%s | %s %v" .Title .CurrentSection.Title .Params.episode)) }}
       </figure>
     </div>
     <div class="card-content">

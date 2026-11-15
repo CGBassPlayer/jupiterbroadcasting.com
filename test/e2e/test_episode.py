@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 
 from pytest import mark, param
 from playwright.sync_api import APIRequestContext, Locator, Page, expect
@@ -63,7 +64,8 @@ def test_episode_support_subscribe(page: Page, ep: Episode):
 @episode_params()
 def test_episode_header_image(page: Page, ep: Episode):
     page.goto(ep.url, wait_until="domcontentloaded")
-    expect(page.locator(f'img[src="{ep.data["header_image"]}"]')).to_be_visible()
+    stem = Path(ep.data["header_image"]).stem
+    expect(page.locator(f'img[src*="/{stem}"]').first).to_be_visible()
 
 
 def _people_column(page: Page, heading: str) -> Locator:

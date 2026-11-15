@@ -1,0 +1,27 @@
+{{- $src := .src -}}
+{{- $maxWidth := .width | default 640 -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $res := "" -}}
+{{- if and (hasPrefix $src "/") (not (hasSuffix $src ".svg")) -}}
+  {{- $res = resources.Get (strings.TrimPrefix "/" $src) -}}
+{{- end -}}
+{{- with $res -}}
+  {{- if not (in (slice "png" "jpeg") .MediaType.SubType) -}}{{- $res = "" -}}{{- end -}}
+{{- end -}}
+{{- with $res -}}
+  {{- $fallback := . -}}
+  {{- if gt .Width $maxWidth -}}{{- $fallback = .Resize (printf "%dx" $maxWidth) -}}{{- end -}}
+  {{- $webp := $fallback.Process "webp" -}}
+  <picture>
+    <source type="image/webp" srcset="{{ $webp.RelPermalink }}">
+    <img src="{{ $fallback.RelPermalink }}" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ $.alt }}"
+      {{- with $.class }} class="{{ . }}"{{ end }}
+      {{- with $.style }} style="{{ . | safeCSS }}"{{ end }} loading="{{ $loading }}" decoding="async"
+      {{- with $.fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
+  </picture>
+{{- else -}}
+  <img src="{{ $src }}" alt="{{ .alt }}"
+    {{- with .class }} class="{{ . }}"{{ end }}
+    {{- with .style }} style="{{ . | safeCSS }}"{{ end }} loading="{{ $loading }}" decoding="async"
+    {{- with .fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
+{{- end -}}
