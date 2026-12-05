@@ -1,0 +1,10 @@
+---
+description: null
+license: null
+shows:
+- episode: 320
+  show: Linux Action Show
+  slug: linux-action-show
+title: Homebrew GSM Base Station
+url: http://discourse.criticalengineering.org/t/howto-gsm-base-station-with-the-beaglebone-black-debian-gnu-linux-and-a-usrp/56
+---

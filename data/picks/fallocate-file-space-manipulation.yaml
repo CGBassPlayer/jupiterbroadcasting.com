@@ -1,0 +1,10 @@
+---
+description: null
+license: null
+shows:
+- episode: 367
+  show: Linux Action Show
+  slug: linux-action-show
+title: fallocate, file space manipulation
+url: http://man7.org/linux/man-pages/man2/fallocate.2.html
+---

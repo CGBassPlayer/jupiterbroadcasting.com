@@ -1,0 +1,10 @@
+---
+description: null
+license: null
+shows:
+- episode: 337
+  show: Linux Action Show
+  slug: linux-action-show
+title: systemctl Tutorial
+url: http://www.good-linux-tips.com/2014/10/managing-services-with-systemctl.html?utm_source
+---

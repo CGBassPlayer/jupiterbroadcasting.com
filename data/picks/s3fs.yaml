@@ -1,0 +1,10 @@
+---
+description: null
+license: null
+shows:
+- episode: 286
+  show: Linux Action Show
+  slug: linux-action-show
+title: s3fs
+url: https://aur.archlinux.org/packages/s3fs/
+---

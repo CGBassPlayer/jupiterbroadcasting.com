@@ -1,0 +1,10 @@
+---
+description: null
+license: null
+shows:
+- episode: 322
+  show: Linux Action Show
+  slug: linux-action-show
+title: nbwmon - ncurses bandwidth monitor
+url: https://github.com/defer-/nbwmon
+---

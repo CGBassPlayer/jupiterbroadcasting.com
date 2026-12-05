@@ -1,0 +1,10 @@
+---
+description: null
+license: null
+shows:
+- episode: 464
+  show: Linux Action Show
+  slug: linux-action-show
+title: 'Gydl: GUI wrapper for youtube-dl'
+url: https://github.com/JannikHv/gydl
+---
