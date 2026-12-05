@@ -2,7 +2,7 @@
 avatar: /images/people/jill-linuxgirl.jpg
 avatar_small: /images/people/jill-linuxgirl_small.jpg
 bio: ''
-homepage: https://linuxchixla.org
+homepage: null
 instagram: null
 linkedin: null
 title: Jill Bryant Ryniker

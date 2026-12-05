@@ -2,7 +2,7 @@
 avatar: /images/people/antoniom.jpg
 avatar_small: /images/people/antoniom_small.jpg
 bio: ''
-homepage: http://spawn.link
+homepage: null
 instagram: null
 linkedin: null
 title: Antonio Musumeci

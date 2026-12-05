@@ -2,7 +2,7 @@
 avatar: /images/people/ell.jpg
 avatar_small: /images/people/ell_small.jpg
 bio: Community Architect for Jupiter Broadcasting at Linux Academy
-homepage: https://linuxacademy.com/blog/author/ell-marquez/
+homepage: null
 instagram: null
 linkedin: null
 title: Ell Marquez
