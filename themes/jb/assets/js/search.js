@@ -8,7 +8,8 @@ const TRANSCRIPT_MAX_WEIGHT = 0.1
 const TYPES = ['pick', 'sponsor', 'episode', 'show', 'person', 'support', 'community']
 // Pagefind 1.5+ boosts title matches, so episodes titled "... Unplugged" outrank the show page itself.
 // support leads so /membership/ and /boost/ beat JB's own membership and Boost ads, which are indexed as sponsors.
-const PROMOTED_TYPES = ['support', 'pick', 'sponsor', 'show', 'person', 'community']
+// community comes before picks so "telegram" finds JB's Telegram group, not the Telegram Desktop pick.
+const PROMOTED_TYPES = ['support', 'community', 'pick', 'sponsor', 'show', 'person']
 const decoder = document.createElement('textarea')
 
 let pagefind = null
