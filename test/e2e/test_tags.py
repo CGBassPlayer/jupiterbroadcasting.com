@@ -14,7 +14,6 @@ HOST = r"(?:https?://[^/\"]+)?"
 EMOJI_SLUGS = Path(__file__).parents[2] / "data" / "emoji_slugs.toml"
 SLUGS: dict[str, str] = tomllib.loads(EMOJI_SLUGS.read_text())
 
-HASH = mark.xfail(reason="partials/episode/tags.html leaves '#' unescaped, so the link ends at a URL fragment")
 # (id, tag, episode carrying it, marks for the link from that episode page); episodes are in EXTRA_EPISODES
 CASES: list[tuple[str, str, str, list]] = [
     ("space", "coder radio", "/show/coder-radio/451/", []),
@@ -24,8 +23,9 @@ CASES: list[tuple[str, str, str, list]] = [
     ("plus", "disney+ drm", "/show/linux-action-news/129/", []),
     ("dot", "ruby vs. c++", "/show/coder-radio/451/", []),
     ("curly-quote", "epic\u2019s appeal", "/show/coder-radio/451/", []),
-    ("hash-leading", "#freefortnite", "/show/coder-radio/451/", [HASH]),
-    ("hash-trailing", "c#", "/show/coder-radio/343/", [HASH]),
+    ("hash-leading", "#freefortnite", "/show/coder-radio/451/", []),
+    ("hash-trailing", "c#", "/show/coder-radio/343/", []),
+    ("hash-middle", "c# 8.0", "/show/coder-radio/343/", []),
     ("emoji", "🤦", "/show/linux-unplugged/565/", []),
     ("emoji-only", "🦒", "/show/linux-unplugged/604/", []),
     ("emoji-only-multi", "🤟❄️⚖️", "/show/linux-unplugged/604/", []),
@@ -100,6 +100,7 @@ def test_tag_link_from_episode(page: Page, api_request_context: APIRequestContex
     links = page.locator(".tags .tag a").filter(has_text=re.compile(rf"^\s*{re.escape(tag)}\s*$"))
     assert links.count() == 1, f"{episode} should show tag {tag!r} once"
     href = links.first.get_attribute("href")
+    assert "#" not in href, f"{href} ends the path at a URL fragment"
     if tag in SLUGS:
         assert href == f"/tags/{SLUGS[tag]}/"
     missing = _tag_page_lists(api_request_context, href, [episode])
