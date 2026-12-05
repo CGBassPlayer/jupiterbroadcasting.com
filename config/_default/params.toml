@@ -30,6 +30,10 @@ analytics = "https://plausible.ktz.cloud/js/plausible.js"
 
 github_repo = "https://github.com/JupiterBroadcasting/jupiterbroadcasting.com"
 
+# Retired shows (no section under content/show) link their episodes here, e.g. Linux Action Show picks. No trailing slash.
+# Switch to https://archive.jupiterbroadcasting.com once that domain is live.
+archive_url = "https://jb-archive.onrender.com"
+
 # Sponsor Page
 sponsors.lookbackdays = -90
 

@@ -493,19 +493,20 @@ def test_picks_json(api_request_context: APIRequestContext):
     """
     /community/picks.json lists every data/picks file with its link, license and the episodes it was picked on
     """
-    from test_community import PICKS
+    from test_community import PICKS, normalize_episode_link
 
     data = get_json(api_request_context, "/community/picks.json")
     assert data["schema_version"] == 1 and data["type"] == "picks"
     assert re.fullmatch(site_url("/community/picks/"), data["url"])
     assert data["count"] == len(PICKS) == len(data["picks"])
-    expected = {p.url: (p.title, p.episodes) for p in PICKS}
+    expected = {p.slug: p for p in PICKS}
     assert {p["slug"] for p in data["picks"]} == {p.stem for p in (CONTENT.parent / "data" / "picks").glob("*.yaml")}
     for pick in data["picks"]:
-        _, episodes = expected[pick["url"]]
+        assert pick["url"] == expected[pick["slug"]].url, pick["slug"]
+        episodes = expected[pick["slug"]].episodes
         title = yaml_title(CONTENT.parent / "data" / "picks" / f"{pick['slug']}.yaml").lstrip("'\"")
-        assert pick["title"].startswith(title), "yaml_title keeps only a wrapped title's first line"
-        assert [urlparse(e["url"]).path.rstrip("/") for e in pick["episodes"]] == list(episodes), pick["slug"]
+        assert pick["title"].lstrip("'\"").startswith(title), "yaml_title keeps only a wrapped title's first line"
+        assert [normalize_episode_link(e["url"]) for e in pick["episodes"]] == list(episodes), pick["slug"]
         assert all(e["show_name"] for e in pick["episodes"]), pick["slug"]
     licenses = [p for p in data["picks"] if "license" in p]
     assert licenses and len(licenses) < len(data["picks"]), "null licenses are omitted, set ones kept"

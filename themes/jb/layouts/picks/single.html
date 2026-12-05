@@ -20,10 +20,10 @@
 
                             <div class="field is-grouped is-grouped-multiline">
 
-                                {{ range .shows }}
-                                <a  href="/show/{{.slug }}/{{.episode}}" class="control">
+                                {{ range partial "picks/episodes.html" . }}
+                                <a  href="{{ .url }}" class="control">
                                     <div class="tags has-addons">
-                                      <span class="tag is-dark">{{ .show }}</span>
+                                      <span class="tag is-dark">{{ .show_name }}</span>
                                       <span class="tag is-black">{{ .episode }}</span>
                                     </div>
                                 </a>

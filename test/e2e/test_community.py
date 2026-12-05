@@ -1,6 +1,7 @@
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import urlparse
 
 from pytest import mark, param
 from playwright.sync_api import APIRequestContext, Locator, Page, expect
@@ -9,9 +10,10 @@ from episode_data import CONTENT
 
 REPO_ROOT = CONTENT.parent
 CONFIG = (REPO_ROOT / "config.toml").read_text()
-GITHUB_REPO = re.search(
-    r'^github_repo\s*=\s*"(.*)"', (REPO_ROOT / "config/_default/params.toml").read_text(), re.M
-).group(1)
+PARAMS = (REPO_ROOT / "config/_default/params.toml").read_text()
+GITHUB_REPO = re.search(r'^github_repo\s*=\s*"(.*)"', PARAMS, re.M).group(1)
+ARCHIVE_URL = re.search(r'^archive_url\s*=\s*"(.*)"', PARAMS, re.M).group(1)
+LOCAL_SHOWS = {p.name for p in (CONTENT / "show").iterdir() if p.is_dir()}
 
 
 @dataclass(frozen=True)
@@ -112,9 +114,18 @@ def test_footer_involved_links(page: Page, path: str, edit_url: str):
 
 @dataclass(frozen=True)
 class Pick:
+    slug: str
     title: str
     url: str
-    episodes: tuple[str, ...]  # /show/<slug>/<episode>
+    episodes: tuple[str, ...]  # /show/<slug>/<episode>, or the archive site's URL for shows retired from this site
+
+
+def episode_link(slug: str, episode: str) -> str:
+    return f"/show/{slug}/{episode}" if slug in LOCAL_SHOWS else f"{ARCHIVE_URL}/show/{slug}/{episode}/"
+
+
+def normalize_episode_link(href: str) -> str:
+    return href if href.startswith(ARCHIVE_URL) else urlparse(href).path.rstrip("/")
 
 
 def _load_pick(path: Path) -> Pick:
@@ -125,8 +136,9 @@ def _load_pick(path: Path) -> Pick:
     for entry in shows:
         fields = dict(re.findall(r"^\s*(episode|slug):\s*['\"]?([^'\"\n]+)", entry, re.M))
         if fields.keys() >= {"episode", "slug"}:
-            episodes.append(f"/show/{fields['slug']}/{fields['episode']}")
+            episodes.append(episode_link(fields["slug"], fields["episode"]))
     return Pick(
+        slug=path.stem,
         title=re.search(r"^title:\s*['\"]?(.+?)['\"]?\s*$", text, re.M).group(1),
         url=re.search(r"^url:\s*(\S+)", text, re.M).group(1),
         episodes=tuple(episodes),
@@ -145,7 +157,7 @@ def test_picks_page(page: Page):
     cards = page.locator(".pick.card")
     expect(cards).to_have_count(len(PICKS))
     rendered = {
-        (card["url"], tuple(card["episodes"]))
+        (card["url"], tuple(normalize_episode_link(e) for e in card["episodes"]))
         for card in cards.evaluate_all(
             "cards => cards.map(c => ({url: c.querySelector('h4 a').getAttribute('href'),"
             " episodes: [...c.querySelectorAll('a.control')].map(a => a.getAttribute('href'))}))"
@@ -156,8 +168,35 @@ def test_picks_page(page: Page):
 
 def test_picks_episode_links(api_request_context: APIRequestContext):
     """
-    Every episode a pick links to exists
+    Every episode a pick links to on this site exists
     """
-    links = sorted({e for p in PICKS for e in p.episodes})
+    links = sorted({e for p in PICKS for e in p.episodes if e.startswith("/")})
     broken = [link for link in links if api_request_context.get(f"{link}/").status != 200]
     assert not broken, f"pick episode links that 404: {broken}"
+
+
+def test_linux_action_show_picks_link_to_the_archive():
+    """
+    Linux Action Show picks (from the old LAS Picks site) link to their episodes on the archive site
+    """
+    assert "linux-action-show" not in LOCAL_SHOWS
+    assert re.fullmatch(r"https://[^/]+", ARCHIVE_URL), "archive_url is an origin with no trailing slash"
+    las = [e for p in PICKS for e in p.episodes if "/show/linux-action-show/" in e]
+    assert len(las) >= 1000, len(las)
+    pattern = re.escape(ARCHIVE_URL) + r"/show/linux-action-show/[1-9]\d*/"
+    assert all(re.fullmatch(pattern, e) for e in las), [e for e in las if not re.fullmatch(pattern, e)][:5]
+    by_slug = {p.slug: p for p in PICKS}
+    assert by_slug["tivo"].episodes == (f"{ARCHIVE_URL}/show/linux-action-show/1/",)
+    assert by_slug["tails-las-320"].episodes == tuple(
+        f"{ARCHIVE_URL}/show/linux-action-show/{n}/" for n in (320, 351)
+    ), "a pick listed twice in one episode gets one badge"
+
+
+@mark.only_browser("chromium")
+def test_picks_page_links_las_episode_to_the_archive(page: Page):
+    page.goto("/community/picks/")
+    card = page.locator(".pick.card").filter(has=page.get_by_role("link", name="TiVo", exact=True))
+    expect(card.get_by_role("link", name="TiVo", exact=True)).to_have_attribute("href", "http://www.tivo.com/")
+    badge = card.locator("a.control")
+    expect(badge).to_have_attribute("href", f"{ARCHIVE_URL}/show/linux-action-show/1/")
+    expect(badge).to_contain_text("Linux Action Show")

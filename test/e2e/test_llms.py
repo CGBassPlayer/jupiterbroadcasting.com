@@ -236,13 +236,15 @@ def test_picks_markdown(api_request_context: APIRequestContext):
     """
     /community/picks.md lists every pick with its link, and every "Picked on" episode twin resolves
     """
-    from test_community import PICKS
+    from test_community import ARCHIVE_URL, PICKS
 
     text = _get(api_request_context, "/community/picks.md", "text/markdown").text()
     for pick in PICKS:
         assert f"]({pick.url})" in text, pick.title
     episodes = set(re.findall(rf"\]\({HOST}(/show/[^/]+/[^/)]+\.md)\)", text))
-    assert episodes == {f"{e}.md" for p in PICKS for e in p.episodes}
+    assert episodes == {f"{e}.md" for p in PICKS for e in p.episodes if e.startswith("/")}
+    archived = set(re.findall(rf"\]\(({re.escape(ARCHIVE_URL)}/show/[^)]+)\)", text))
+    assert archived == {f"{e}index.md" for p in PICKS for e in p.episodes if e.startswith(ARCHIVE_URL)}
     broken = [e for e in sorted(episodes) if api_request_context.get(e).status != 200]
     assert not broken, f"picked-on episode twins that 404: {broken}"
 
