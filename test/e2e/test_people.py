@@ -59,3 +59,22 @@ def test_people_guest_pagination(page: Page):
     first_guest = page.locator(".guest-list a").first
     expect(first_guest).to_be_visible()
     assert first_guest.get_attribute("href") != first_guest_page_1
+
+
+def test_people_avatars_serve_webp(page: Page):
+    """
+    Host avatars are a <picture> with webp candidates no wider than 2x the card, and an img that declares its size
+    """
+    pictures = page.locator(".host-list picture")
+    expect(pictures).to_have_count(len(active_host_usernames()))
+    for picture in pictures.all():
+        img = picture.locator("img")
+        assert int(img.get_attribute("width")) > 0 and int(img.get_attribute("height")) > 0
+        expect(img).to_have_attribute("loading", "lazy")
+        srcset = picture.locator("source").get_attribute("srcset")
+        for candidate in srcset.split(","):
+            url, width = candidate.split()
+            assert url.endswith(".webp") and int(width[:-1]) <= 960, candidate
+    url = pictures.first.locator("source").get_attribute("srcset").split()[0]
+    res = page.request.get(url)
+    assert res.ok and res.headers["content-type"] == "image/webp"

@@ -91,6 +91,8 @@ def _expect_person_page(page: Page, person: Person, shows: set[str], episodes: i
     assert hrefs == {f"/show/{s}/" for s in shows}
     expect(page.locator("h2.title", has_text=f"Latest Episodes with {person.title}")).to_have_count(1)
     expect(page.locator(".section .card-episode")).to_have_count(episodes)
+    # search results take the person's image from this attribute
+    expect(page.locator(".card.is-horizontal img")).to_have_attribute("data-pagefind-meta", "image[src], image_alt[alt]")
 
 
 @mark.only_browser("chromium")

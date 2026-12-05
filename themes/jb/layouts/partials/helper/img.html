@@ -1,5 +1,6 @@
+{{- /* width is the CSS display width, not the source width; sizes defaults to it */ -}}
 {{- $src := .src -}}
-{{- $maxWidth := .width | default 640 -}}
+{{- $width := .width | default 480 -}}
 {{- $loading := .loading | default "lazy" -}}
 {{- $res := "" -}}
 {{- if and (hasPrefix $src "/") (not (hasSuffix $src ".svg")) -}}
@@ -9,19 +10,25 @@
   {{- if not (in (slice "png" "jpeg") .MediaType.SubType) -}}{{- $res = "" -}}{{- end -}}
 {{- end -}}
 {{- with $res -}}
-  {{- $fallback := . -}}
-  {{- if gt .Width $maxWidth -}}{{- $fallback = .Resize (printf "%dx" $maxWidth) -}}{{- end -}}
-  {{- $webp := $fallback.Process "webp" -}}
+  {{- $widths := slice -}}
+  {{- range slice $width (mul $width 2) -}}{{- $widths = $widths | append (int (math.Min . $res.Width)) -}}{{- end -}}
+  {{- $srcset := slice -}}
+  {{- range uniq $widths -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" ($res.Resize (printf "%dx webp" .)).RelPermalink .) -}}
+  {{- end -}}
+  {{- $fallback := .Resize (printf "%dx" (index $widths 0)) -}}
   <picture>
-    <source type="image/webp" srcset="{{ $webp.RelPermalink }}">
+    <source type="image/webp" srcset="{{ delimit $srcset ", " }}" sizes="{{ $.sizes | default (printf "%dpx" $width) }}">
     <img src="{{ $fallback.RelPermalink }}" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ $.alt }}"
       {{- with $.class }} class="{{ . }}"{{ end }}
-      {{- with $.style }} style="{{ . | safeCSS }}"{{ end }} loading="{{ $loading }}" decoding="async"
+      {{- with $.style }} style="{{ . | safeCSS }}"{{ end }}
+      {{- with $.pagefind }} data-pagefind-meta="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async"
       {{- with $.fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
   </picture>
 {{- else -}}
   <img src="{{ $src }}" alt="{{ .alt }}"
     {{- with .class }} class="{{ . }}"{{ end }}
-    {{- with .style }} style="{{ . | safeCSS }}"{{ end }} loading="{{ $loading }}" decoding="async"
+    {{- with .style }} style="{{ . | safeCSS }}"{{ end }}
+    {{- with .pagefind }} data-pagefind-meta="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async"
     {{- with .fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
 {{- end -}}

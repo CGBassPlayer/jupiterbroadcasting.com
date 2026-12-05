@@ -2,7 +2,7 @@
   <div class="columns section">
     <div class="column is-one-third px-0 pt-0 pb-1 columns mb-0">
       <div class="card-image">
-        <img data-pagefind-meta="image[src], image_alt[alt]" class="image" src="{{ .Params.avatar }}" alt="{{ .Title }}">
+        {{ partial "helper/img.html" (dict "src" .Params.avatar "alt" .Title "class" "image" "pagefind" "image[src], image_alt[alt]" "width" 300 "sizes" "(max-width: 768px) 100vw, 300px") }}
       </div>
     </div>
     <div class="column is-two-thirds-tablet pl-0">

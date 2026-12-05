@@ -166,15 +166,21 @@ def test_home_images_declare_size(page: Page):
 
 def test_home_images_serve_webp(page: Page):
     """
-    Each image is a <picture> with a small webp source in front of the img fallback
+    Each image is a <picture> whose webp source lists 1x/2x width candidates with sizes, in front of the img fallback
     """
     sources = page.locator(".hero picture source, .show-slider picture source, .episode-list picture source")
     assert sources.count() > 0
-    urls = set(sources.evaluate_all("els => els.map(e => e.srcset)"))
-    for url in urls:
+    candidates = set()
+    for source in sources.all():
+        assert source.get_attribute("sizes")
+        candidates.update(c.strip() for c in source.get_attribute("srcset").split(","))
+    assert any(len(s.get_attribute("srcset").split(",")) == 2 for s in sources.all()), "no 2x candidate"
+    for candidate in candidates:
+        url, width = candidate.split()
         res = page.request.get(url)
         assert res.ok
         assert res.headers["content-type"] == "image/webp"
+        assert re.fullmatch(r"\d+w", width), candidate
         assert len(res.body()) < 100_000, url
 
 

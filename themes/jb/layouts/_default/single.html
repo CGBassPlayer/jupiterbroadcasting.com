@@ -4,7 +4,7 @@
 {{ $show_page := .Parent }}
 {{ if eq $lastUrlElement "subscribe" }}
 <div class="container my-5">
-  <img src="{{ $show_page.Params.header_image }}" alt="{{ $show_page.Title }}'s artwork">
+  {{ partial "helper/img.html" (dict "src" $show_page.Params.header_image "alt" (printf "%s's artwork" $show_page.Title) "width" 1280 "sizes" "(max-width: 1280px) 100vw, 1280px") }}
 
 </div>
 {{ end }}

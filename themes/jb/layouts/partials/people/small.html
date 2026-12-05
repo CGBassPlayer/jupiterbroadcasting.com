@@ -1,7 +1,7 @@
 <a href="/{{ .Type | pluralize }}/{{ .Params.username }}" class="is-flex" style="width: 100%;">
   <div class="card card-people">
     <div class="card-image">
-      <img class="image is-fullwidth" src="{{ .Params.avatar }}" alt="{{ .Title }}">
+      {{ partial "helper/img.html" (dict "src" .Params.avatar "alt" .Title "class" "image is-fullwidth" "width" 480 "sizes" "(max-width: 768px) 100vw, (max-width: 1023px) 50vw, 432px") }}
     </div>
     <div class="card-content">
       <div class="content">

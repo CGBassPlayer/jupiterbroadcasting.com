@@ -2,7 +2,7 @@
 <section class="hero is-medium is-frontpage">
   <div class="hero-body">
     <div class="container">
-      {{ partial "helper/img.html" (dict "src" "/images/logo_narrow.png" "width" 800 "alt" "Jupiter Broadcasting Logo" "class" "logo" "style" "width: auto" "loading" "eager" "fetchpriority" "high") }}
+      {{ partial "helper/img.html" (dict "src" "/images/logo_narrow.png" "width" 744 "sizes" "(max-width: 760px) 100vw, 744px" "alt" "Jupiter Broadcasting Logo" "class" "logo" "style" "width: auto" "loading" "eager" "fetchpriority" "high") }}
       <p class="subtitle has-text-centered">
         Home to the best shows on Linux, Open Source, Security, Privacy, Community, Development, and News.
       </p>
@@ -32,7 +32,7 @@
                  <div class="card-image">
                    <figure class="image">
                      <a href="{{ .Permalink }}">
-                       {{ partial "helper/img.html" (dict "src" .Params.header_image "alt" .Title "class" "show-img" "loading" (cond (lt $i 4) "eager" "lazy") "fetchpriority" (cond (eq $i 0) "high" "")) }}
+                       {{ partial "helper/img.html" (dict "src" .Params.header_image "alt" .Title "class" "show-img" "width" 480 "sizes" "(max-width: 639px) 90vw, (max-width: 999px) 48vw, (max-width: 1449px) 32vw, 25vw" "loading" (cond (lt $i 4) "eager" "lazy") "fetchpriority" (cond (eq $i 0) "high" "")) }}
                      </a>
                    </figure>
                  </div>

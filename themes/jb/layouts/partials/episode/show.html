@@ -3,7 +3,7 @@
   <div class="card-image">
     <figure class="image">
       <a href="{{ .Permalink }}">
-        {{ partial "helper/img.html" (dict "src" .Params.header_image "alt" .Title) }}
+        {{ partial "helper/img.html" (dict "src" .Params.header_image "alt" .Title "width" 480 "sizes" "(max-width: 768px) 100vw, (max-width: 1023px) 50vw, 432px") }}
       </a>
     </figure>
   </div>
