@@ -56,20 +56,38 @@ def test_cases_are_sample_episodes():
     assert [episode for _, _, episode, _ in CASES if episode not in sample] == []
 
 
+@cache
+def _content_tags() -> set[str]:
+    return {
+        tag
+        for path in CONTENT_SHOW.glob("*/*.md")
+        if path.name not in META_FILES
+        for tag in load_episode(path).data.get("tags") or []
+    }
+
+
 def test_tags_without_text_have_a_slug():
     """
     A tag with nothing Hugo keeps in a URL (letters, digits, `./\\_#+~@-`), e.g. an emoji-only tag, has an empty
     URL slug, so Hugo writes its term page to /tags/ and overwrites the index (Issue #516). data/emoji_slugs.toml
     gives it a slug of its own.
     """
-    tags = {
-        tag
-        for path in CONTENT_SHOW.glob("*/*.md")
-        if path.name not in META_FILES
-        for tag in load_episode(path).data.get("tags") or []
-    }
-    missing = [tag for tag in sorted(tags) if not re.search(r"[\w./\\#+~@-]", tag) and tag not in SLUGS]
+    missing = [tag for tag in sorted(_content_tags()) if not re.search(r"[\w./\\#+~@-]", tag) and tag not in SLUGS]
     assert not missing, f"add a line to data/emoji_slugs.toml for: {missing}"
+
+
+def test_tag_spellings_are_unified():
+    """
+    Tags that differ only by case, space, dash, underscore or '!' share or split a term page depending on how
+    Hugo urlizes them, titled with whichever spelling it sees first (Issue #537). Content uses one spelling each;
+    the show scraper rewrites new tags to it.
+    """
+    spellings: dict[str, set[str]] = {}
+    for tag in _content_tags():
+        key = re.sub(r"[\s_-]+", " ", tag.casefold().replace("!", "")).strip() or tag
+        spellings.setdefault(key, set()).add(tag)
+    split = sorted(sorted(tags) for tags in spellings.values() if len(tags) > 1)
+    assert not split, f"use one spelling in content/show for each of: {split}"
 
 
 @mark.parametrize("tag,episode", [param(tag, episode, id=id) for id, tag, episode, _ in CASES])
