@@ -1,7 +1,7 @@
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from pytest import mark, param
 from playwright.sync_api import APIRequestContext, Locator, Page, expect
@@ -157,13 +157,14 @@ def test_picks_page(page: Page):
     cards = page.locator(".pick.card")
     expect(cards).to_have_count(len(PICKS))
     rendered = {
-        (card["url"], tuple(normalize_episode_link(e) for e in card["episodes"]))
+        # html/template percent-encodes some URL characters, e.g. ( and ) in Wikipedia links
+        (unquote(card["url"]), tuple(normalize_episode_link(e) for e in card["episodes"]))
         for card in cards.evaluate_all(
             "cards => cards.map(c => ({url: c.querySelector('h4 a').getAttribute('href'),"
             " episodes: [...c.querySelectorAll('a.control')].map(a => a.getAttribute('href'))}))"
         )
     }
-    assert rendered == {(p.url, p.episodes) for p in PICKS}
+    assert rendered == {(unquote(p.url), p.episodes) for p in PICKS}
 
 
 def test_picks_episode_links(api_request_context: APIRequestContext):
