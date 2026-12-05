@@ -31,17 +31,65 @@ CASES: list[tuple[str, str, str, list]] = [
 ]
 
 
+ENTRY = re.compile(r"<a href='([^']+)'>(.*?) \((\d+)\)</a>")
+MOST_USED_MIN = 10
+
+
+@cache
+def _tags_html(api: APIRequestContext) -> str:
+    response = api.get("/tags/")
+    assert response.ok, f"/tags/ returned {response.status}"
+    return response.text()
+
+
 @cache
 def _tags_index(api: APIRequestContext) -> dict[str, str]:
     """
     tag title -> href from /tags/
     """
-    response = api.get("/tags/")
-    assert response.ok, f"/tags/ returned {response.status}"
-    return {
-        html.unescape(title): html.unescape(href)
-        for href, title in re.findall(r"<a href='([^']+)'>(.*?) \(\d+\)</a>", response.text())
-    }
+    return {html.unescape(title): html.unescape(href) for href, title, _ in ENTRY.findall(_tags_html(api))}
+
+
+def _tags_sections(api: APIRequestContext) -> tuple[str, str]:
+    """
+    (most used, A-Z) parts of /tags/
+    """
+    text = _tags_html(api)
+    return text[text.index('id="popular"') : text.index('id="a-z"')], text[text.index('id="a-z"') :]
+
+
+def test_tags_index_jump_links(api_request_context: APIRequestContext):
+    """
+    Every in-page link on /tags/ (most used, A-Z, each letter) lands on a section (Issue #558)
+    """
+    text = _tags_html(api_request_context)
+    ids = set(re.findall(r'id="([^"]+)"', text))
+    targets = re.findall(r'href="#([^"]+)"', text)
+    assert {"popular", "a-z", "letter-other", "letter-a"} <= set(targets)
+    assert [t for t in targets if t not in ids] == []
+
+
+def test_tags_index_most_used(api_request_context: APIRequestContext):
+    """
+    Most used lists tags on MOST_USED_MIN or more episodes, most used first (Issue #558)
+    """
+    counts = [int(count) for _, _, count in ENTRY.findall(_tags_sections(api_request_context)[0])]
+    assert counts, "most used section is empty"
+    assert counts == sorted(counts, reverse=True)
+    assert min(counts) >= MOST_USED_MIN
+
+
+def test_tags_index_a_z(api_request_context: APIRequestContext):
+    """
+    A-Z lists every tag once, under one heading per first letter in order, symbols and digits first (Issue #558)
+    """
+    most_used, a_z = _tags_sections(api_request_context)
+    letters = re.findall(r'<h3 class="title is-5" id="letter-([^"]+)"', a_z)
+    assert letters[0] == "other"
+    assert letters[1:] == sorted(set(letters[1:]))
+    entries = ENTRY.findall(a_z)
+    assert len(entries) == len(set(entries)), "a tag is listed twice in A-Z"
+    assert set(ENTRY.findall(most_used)) <= set(entries)
 
 
 def _tag_page_lists(api: APIRequestContext, href: str, urls: list[str]) -> list[str]:
