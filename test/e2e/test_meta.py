@@ -58,6 +58,15 @@ def test_categories_pages_not_generated(api_request_context: APIRequestContext, 
     assert api_request_context.get(path).status == 404
 
 
+def test_root_favicon(api_request_context: APIRequestContext):
+    """
+    Clients that skip the <head> icon links (feed readers, the .json/.txt outputs) request /favicon.ico
+    """
+    response = api_request_context.get("/favicon.ico")
+    assert response.status == 200
+    assert response.body() == (CONTENT.parent / "static/images/favicon/favicon.ico").read_bytes()
+
+
 def test_rss_feed(api_request_context: APIRequestContext):
     """
     /index.xml is RSS 2.0 with complete items, newest first, starting at the newest episode
