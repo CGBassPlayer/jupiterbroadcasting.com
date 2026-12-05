@@ -64,19 +64,18 @@ def build_pick(fields: dict) -> dict:
     if not re.fullmatch(r"\d+", episode) or int(episode) < 1:
         raise ValueError(f"Episode Number must be a positive whole number, got {episode!r}")
 
-    names = [s.strip() for s in fields.get("Show", "").split(",") if s.strip()]
-    if not names:
+    show = fields.get("Show", "").strip()
+    if not show:
         raise ValueError("Show is required")
-    unknown = [n for n in names if n not in SHOWS]
-    if unknown:
-        raise ValueError(f"Unknown show(s): {', '.join(unknown)}")
+    if show not in SHOWS:
+        raise ValueError(f"Show must be exactly one of {', '.join(SHOWS)}, got {show!r}")
 
     return {
         "title": title,
         "url": url,
         "description": description,
         "license": " ".join(fields.get("License", "").split()) or None,
-        "shows": [{"episode": int(episode), "show": n, "slug": SHOWS[n]} for n in names],
+        "shows": [{"episode": int(episode), "show": show, "slug": SHOWS[show]}],
     }
 
 

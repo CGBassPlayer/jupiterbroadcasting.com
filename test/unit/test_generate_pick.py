@@ -39,9 +39,10 @@ def test_writes_pick_file_matching_existing_data_format(tmp_path):
     }
 
 
-def test_multiple_shows_get_the_same_episode(tmp_path):
-    pick = load(generate(tmp_path, form(show="LINUX Unplugged, Self-Hosted", episode="12")))
-    assert [(s["slug"], s["episode"]) for s in pick["shows"]] == [("linux-unplugged", 12), ("self-hosted", 12)]
+def test_branch_name_has_no_spaces_or_uppercase(tmp_path):
+    result = generate(tmp_path, form(name="  My Cool   Pick: The Sequel! "), number=848)
+    assert result["branch"] == "848-my-cool-pick-the-sequel"
+    assert result["title"] == "My Cool Pick: The Sequel!"
 
 
 def test_empty_license_is_null(tmp_path):
@@ -124,6 +125,10 @@ def test_existing_pick_with_string_episode_is_not_duplicated(tmp_path):
     {"description": "_No response_"},
     {"show": "Not A Show"},
     {"show": "LINUX Unplugged, Not A Show"},
+    {"show": "LINUX Unplugged, Self-Hosted"},
+    {"episode": "600, 601"},
+    {"episode": "600 601"},
+    {"episode": "600-601"},
     {"episode": "abc"},
     {"episode": "0"},
     {"episode": "-5"},

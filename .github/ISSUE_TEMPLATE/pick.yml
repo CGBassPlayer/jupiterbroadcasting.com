@@ -35,7 +35,7 @@ body:
     type: dropdown
     attributes:
       label: Show
-      multiple: true
+      description: Open a separate issue for each show and episode the pick was on.
       default: 0
       options:
         - LINUX Unplugged
@@ -52,6 +52,7 @@ body:
     type: input
     attributes:
       label: Episode Number
+      description: A single episode number.
       placeholder: '600'
     validations:
       required: true

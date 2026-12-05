@@ -65,4 +65,4 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" \
-            --body "Couldn't generate the pick file from this issue. Check the fields against the form (Pick URL must be a full http(s) link, Episode Number a whole number) and edit the issue to retry. Details: $RUN_URL"
+            --body "Couldn't generate the pick file from this issue. Check the fields against the form (Pick URL must be a full http(s) link, Show a single show, Episode Number a single whole number) and edit the issue to retry. Details: $RUN_URL"
