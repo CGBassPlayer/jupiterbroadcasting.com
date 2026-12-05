@@ -18,7 +18,6 @@ feed.language = "en-us"
 feed.itunes_type = "episodic"
 # based on issue 162
 feed.rss = "http://feeds2.feedburner.com/JupiterBroadcasting"
-feed.video_rss = "http://feeds2.feedburner.com/AllJupiterVideos"
 
 feed.jupiter_station = "https://jupiterstation.live/rss"
 

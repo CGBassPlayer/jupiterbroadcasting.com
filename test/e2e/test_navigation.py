@@ -15,6 +15,7 @@ def test_nav_rss_feeds(page: Page, expected_rss_feeds: list[dict[str, str]]):
     """
     Ensure the RSS feeds menu contains all the fields specified in the conftest file
     """
+    expect(page.locator('#rss-feeds-menu > div > a')).to_have_count(len(expected_rss_feeds))
     for rss_feed in expected_rss_feeds:
         element = page.locator('#rss-feeds-menu > div > a[href^="{}"]'.format(rss_feed['href']))
         expect(element).to_contain_text(rss_feed['title'])
