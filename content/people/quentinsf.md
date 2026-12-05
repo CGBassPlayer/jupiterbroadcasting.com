@@ -7,7 +7,7 @@ homepage: http://quentinsf.com
 instagram: null
 linkedin: null
 title: Quentin Stafford-Fraser
-twitter: https://x.com/quentinsf
+twitter: null
 type: guest
 username: quentinsf
 youtube: null

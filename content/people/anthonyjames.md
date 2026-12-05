@@ -6,7 +6,7 @@ homepage: null
 instagram: null
 linkedin: https://www.linkedin.com/in/anthonydjames/
 title: Anthony James
-twitter: https://twitter.com/anthonydjames
+twitter: null
 type: guest
 username: anthonyjames
 youtube: https://www.youtube.com/user/pineheadtv

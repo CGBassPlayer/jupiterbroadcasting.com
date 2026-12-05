@@ -9,5 +9,5 @@ title: JDM_WAAAT
 twitter: https://x.com/jdm_waaat
 type: guest
 username: jdm
-youtube: https://www.youtube.com/channel/ucsh-d9twplbqjktp-0wv0ag/about
+youtube: null
 ---

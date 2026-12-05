@@ -6,7 +6,7 @@ homepage: https://www.forbes.com/sites/jasonevangelho
 instagram: null
 linkedin: null
 title: Jason Evangelho
-twitter: https://twitter.com/killyourfm
+twitter: null
 type: guest
 username: jason
 youtube: null

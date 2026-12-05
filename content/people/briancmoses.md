@@ -7,7 +7,7 @@ homepage: https://blog.briancmoses.com
 instagram: null
 linkedin: null
 title: Brian Moses
-twitter: https://x.com/briancmoses
+twitter: null
 type: guest
 username: briancmoses
 youtube: null

@@ -9,7 +9,7 @@ homepage: https://parkingthought.com/
 instagram: null
 linkedin: https://www.linkedin.com/in/roecker/
 title: Jacob Roecker
-twitter: https://x.com/parkingthought
+twitter: null
 type: guest
 username: jacob-roecker
 youtube: null

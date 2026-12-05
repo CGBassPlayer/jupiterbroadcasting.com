@@ -10,5 +10,5 @@ title: Andries Faassen
 twitter: https://x.com/quindor
 type: guest
 username: quindor
-youtube: https://www.youtube.com/channel/ucv7uohz2xupwm9sn5ojscja/videos
+youtube: null
 ---

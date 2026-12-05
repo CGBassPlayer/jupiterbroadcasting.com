@@ -6,7 +6,7 @@ homepage: https://mathieu.comandon.org/
 instagram: null
 linkedin: null
 title: Mathieu Comandon
-twitter: https://twitter.com/strycore
+twitter: null
 type: guest
 username: mathieucomandon
 youtube: null

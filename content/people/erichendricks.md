@@ -11,7 +11,7 @@ homepage: null
 instagram: null
 linkedin: null
 title: Eric Hendricks
-twitter: https://twitter.com/eric_itguy
+twitter: null
 type: guest
 username: erichendricks
 youtube: null

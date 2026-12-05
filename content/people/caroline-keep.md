@@ -7,7 +7,7 @@ homepage: null
 instagram: null
 linkedin: null
 title: Caroline Keep
-twitter: https://x.com/ka81
+twitter: null
 type: guest
 username: caroline-keep
 youtube: null

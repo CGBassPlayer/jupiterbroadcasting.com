@@ -6,7 +6,7 @@ homepage: https://system76.com/
 instagram: null
 linkedin: null
 title: Jeremy Soller
-twitter: https://twitter.com/jeremy_soller
+twitter: null
 type: guest
 username: jeremy-soller
 youtube: null

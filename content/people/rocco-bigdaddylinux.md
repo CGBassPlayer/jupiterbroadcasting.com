@@ -7,7 +7,7 @@ homepage: https://bigdaddylinux.com
 instagram: null
 linkedin: null
 title: Rocco (BigDaddyLinux)
-twitter: https://x.com/bigdaddylinux
+twitter: null
 type: guest
 username: rocco-bigdaddylinux
 youtube: https://youtube.com/bigdaddylinux

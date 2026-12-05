@@ -7,7 +7,7 @@ homepage: https://nextcloud.com/
 instagram: null
 linkedin: null
 title: Frank Karlitschek
-twitter: https://twitter.com/fkarlitschek
+twitter: null
 type: guest
 username: frankkarlitschek
 youtube: null

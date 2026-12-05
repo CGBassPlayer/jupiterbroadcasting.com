@@ -6,7 +6,7 @@ homepage: https://tbodt.com/
 instagram: null
 linkedin: null
 title: Theodore Dubois
-twitter: https://twitter.com/corellium
+twitter: null
 type: guest
 username: tbodt
 youtube: null

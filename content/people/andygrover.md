@@ -7,7 +7,7 @@ homepage: https://groveronline.com/
 instagram: null
 linkedin: https://www.linkedin.com/in/andygrover/
 title: Andy Grover
-twitter: https://twitter.com/iamagrover
+twitter: null
 type: guest
 username: andygrover
 youtube: null
