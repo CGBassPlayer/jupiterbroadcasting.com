@@ -9,6 +9,7 @@ hosts = ["chris","michael", "wes"]
 
 type = "show"
 active = false
+aliases = ["/show/coderradio/"]
 
 header_image = "/images/shows/coder-radio.png"
 

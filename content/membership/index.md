@@ -5,6 +5,7 @@ date = "2022-07-03T03:35:01-05:00"
 draft = false
 search_type = "support"
 outputs = ["html", "pagemd", "json"]
+aliases = ["/support-us/"]
 
 # Plans and perks are rendered by layouts/membership/ into the HTML page, /membership.md and /membership.json
 
