@@ -9,7 +9,7 @@ homepage: null
 instagram: null
 linkedin: null
 title: Thomas Cameron
-twitter: null
+twitter: https://web.archive.org/web/20210326121725/https://twitter.com/thomasdcameron
 type: guest
 username: thomascameron
 youtube: null

@@ -9,7 +9,7 @@ homepage: https://linktr.ee/drewofdoom
 instagram: https://instagram.com/drewofdoom
 linkedin: null
 title: Drew DeVore
-twitter: null
+twitter: https://web.archive.org/web/20200415011859/https://twitter.com/drewofdoom
 type: host
 username: drew-devore
 youtube: null

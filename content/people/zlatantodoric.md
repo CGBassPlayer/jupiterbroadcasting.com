@@ -8,7 +8,7 @@ homepage: https://shells.com
 instagram: null
 linkedin: null
 title: Zlatan Todorić
-twitter: null
+twitter: https://web.archive.org/web/20170105172354/https://twitter.com/zlatandebian
 type: guest
 username: zlatantodoric
 youtube: null

@@ -11,8 +11,10 @@ direct_links:
     overcast: https://overcast.fm/itunes1476447125
     pocket_cast: https://pca.st/5319
     spotify: https://open.spotify.com/show/0mVGKOTDp2QxNGNiO3pj6j
+    stitcher: https://web.archive.org/web/20230324224538/https://www.stitcher.com/show/jupiter-extras
     tunein: https://tunein.com/podcasts/Technology-Podcasts/Jupiter-Extras-p1240470/
     iheart_radio: https://www.iheart.com/podcast/269-jupiter-extras-48876550/
+    radio_public: https://web.archive.org/web/20230922174726/https://radiopublic.com/jupiter-extras-G7aDZL
     podcast_index: https://podcastindex.org/podcast/346381
 
 ---

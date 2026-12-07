@@ -7,7 +7,7 @@ homepage: https://www.alecaddd.com/
 instagram: https://instagram.com/alecaddd
 linkedin: https://www.linkedin.com/in/alecaddd
 title: Alessandro Castellani
-twitter: null
+twitter: https://web.archive.org/web/20230203010315/https://twitter.com/alecaddd
 type: guest
 username: alessandro
 youtube: https://www.youtube.com/user/williamprey

@@ -2,7 +2,7 @@
 avatar: /images/people/bockelie.jpg
 avatar_small: /images/people/bockelie_small.jpg
 bio: Bus master flex and Home Assistant wrangler.
-homepage: null
+homepage: https://web.archive.org/web/20240622100242/https://broccolibus.com/
 instagram: https://instagram.com/aaronbockelie
 linkedin: https://www.linkedin.com/in/aaron-bockelie/
 title: Aaron Bockelie

@@ -6,7 +6,7 @@ homepage: https://dustymabe.com/
 instagram: null
 linkedin: https://www.linkedin.com/in/dustymabe
 title: Dusty Mabe
-twitter: null
+twitter: https://web.archive.org/web/20220124053658/https://twitter.com/dustymabe
 type: guest
 username: dustymabe
 youtube: null

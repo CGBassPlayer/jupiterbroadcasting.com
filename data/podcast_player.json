@@ -1,11 +1,14 @@
 {
     "apple": "https://a.fireside.fm/assets/v1/badges/apple_podcasts-75b81c4247d654fecb9b1b1b3f96147705974e711de86a5ecfb906fc7a1be7dc.png",
+    "google_podcast": "https://web.archive.org/web/20240610022118im_/https://a.fireside.fm/assets/badges/google_podcasts-a66d7cc8179da7ad8485d8f41554b2126a2e3891c6a4f9d17b894058e0e21264.png",
     "castro": "https://a.fireside.fm/assets/v1/badges/castro-b8169afc2877f8ff63a15441ffe0ceb2ad1bae617f9221acf7e0b5413502a44c.png",
     "castbox": "https://a.fireside.fm/assets/v1/badges/castbox-400ff0bc1d6e00fe32cef12f265fa976e7c75de35d13b2a072e12fe617b0bb55.png",
     "overcast": "https://a.fireside.fm/assets/v1/badges/overcast-ea5183fb9d6c536b7c0a326e7cd12508f5e66fbadd96d91f449518dbf380148d.png",
     "pocket_cast": "https://a.fireside.fm/assets/v1/badges/pocket_casts-912dfbaafd4b6937e36d843d3035590d01c4999ce8f1fa8e12df9b3bbef1d023.png",
     "spotify": "https://a.fireside.fm/assets/v1/badges/spotify-41f47591a3757a01121397034867740be5d09590863b973a3a4d45af20f6bfdf.png",
+    "stitcher": "https://web.archive.org/web/20241217121335im_/https://a.fireside.fm/assets/badges/stitcher-fbbd94e3db0c6b6c31a4d6a8f8c75b0d89899d7566267959aa7a3a3058a2592f.png",
     "tunein": "https://a.fireside.fm/assets/v1/badges/tunein-9eb1b0817b62e9090efab3b67318989c3b3ab54bd26a058b8fc6c5968b2be7ba.png",
     "iheart_radio": "https://a.fireside.fm/assets/v1/badges/iHeartRadio-2cffab2b2348a8d5c41a95154b70a86b5f373cfd6b3021799c614c82b3c9e736.png",
+    "radio_public": "https://web.archive.org/web/20240609133518im_/https://a.fireside.fm/assets/badges/radiopublic-c2299f15646cb7ddd2188b64c7867acc27b8b47bf7693c8a05793d2361ae9fed.png",
     "podcast_index": "https://raw.githubusercontent.com/Podcastindex-org/web-ui/master/ui/images/brand-text.svg"
 }
